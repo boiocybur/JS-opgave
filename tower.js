@@ -122,11 +122,11 @@ function renderBrick(brick) {
 }
 
 function triggerCollapse() {
-  const godMsg = document.getElementById("god");
+  const godMessage = document.getElementById("god");
   const tower = document.getElementById("player-tower");
   const gameOverDiv = document.getElementById("game-over");
 
-  godMsg.classList.remove("hidden");
+  godMessage.classList.remove("hidden");
 
   setTimeout(() => {
     tower.classList.add("collapse");
