@@ -1,0 +1,245 @@
+/* 1. SETUP & VARIABLER */
+@import url("https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap");
+
+:root {
+  --purp: #9b6fd4;
+  --red: #e8444a;
+  --yell: #f5c842;
+  --teal: #2dbfa8;
+  --pink: #f07ab0;
+  --choco: #2c1a0e;
+  --cream: #fff8f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  color: var(--choco);
+  background-image: url("img/giphy.gif");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Fredoka One", cursive;
+}
+
+/* 2. LAYOUT & GENERELLE SEKTIONER */
+header {
+  background: linear-gradient(to right, var(--purp), var(--pink));
+  font-size: 36px;
+  font-family: "Fredoka One", cursive;
+  color: white;
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: 0 0 16px 16px;
+}
+
+.tower-container {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+/* De hvide gennemsigtige bokse */
+.product-grid,
+.tower-section,
+.controls-section {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 20px;
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+  margin-bottom: 2rem;
+}
+
+.shop-status {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin: 0.5rem 0;
+}
+
+.open {
+  color: #4caf50;
+}
+.closed {
+  color: #e8444a;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 3. PRODUKT GRID (SHOPPEN) */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.2rem;
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.product-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s;
+  text-align: center;
+  padding: 1rem;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+}
+
+.product-color {
+  width: 100%;
+  height: 90px;
+  margin-bottom: 0.8rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  text-shadow: 1px 1px 3px black;
+}
+
+/* 4. TÅRN-SPILLET & MURSTEN */
+.tower-image {
+  max-width: 200px;
+  width: 100%;
+  border-radius: 16px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.tower {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 2px;
+  min-height: 50px;
+}
+
+.brick {
+  width: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  font-size: 14px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.brick:hover {
+  transform: scale(1.05);
+}
+
+/* Knapperne man trykker på */
+.brick-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.brick-button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  font-size: 13px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.brick-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* 5. KURV & BESTILLING */
+.cart-section {
+  background: var(--cream);
+  border: 2px dashed var(--purp);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin: 2rem auto;
+  max-width: 700px;
+}
+
+#cart-info {
+  font-size: 1.2rem;
+  margin: 1rem 0;
+  text-align: center;
+}
+
+#order-button {
+  background: #4caf50;
+  color: white;
+  font-size: 1.3rem;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 1.5rem;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  transition: background 0.3s;
+}
+
+#order-button:hover:not(:disabled) {
+  background: #388e3c;
+}
+
+#order-button:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+/* 6. ANIMATIONER */
+@keyframes collapse {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  30% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  60% {
+    transform: translateY(0) rotate(8deg);
+  }
+  100% {
+    transform: translateY(200px) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+.collapse {
+  animation: collapse 1s ease-in forwards;
+}

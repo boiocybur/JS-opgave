@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Babel Tårnets Slik</title>
+    <link rel="stylesheet" href="tower.css" />
+  </head>
+  <body>
+    <header>
+      <img src="img/tower.jpg" alt="Babel Tårnet" class="tower-image" />
+      <h1>Babel Slik</h1>
+      <p>Byg din egen tårn-pose med det bedste bland-selv slik!</p>
+      <div id="shop-status" class="shop-status">Butikken tjekkes...</div>
+    </header>
+
+    <main class="tower-container">
+      <section class="product-grid" id="product-grid"></section>
+
+      <div class="game-grid">
+        <section class="tower-section">
+          <h2>Din Babel-pose</h2>
+          <div id="player-tower" class="tower"></div>
+
+          <div id="cart-info">Højde: 0 / 150 px | Total: 0 kr</div>
+          <button id="order-button" disabled>Bestil min pose!</button>
+
+          <div id="god" class="god hidden">☁️ GUD ER SUR ⚡</div>
+          <div id="game-over" class="game-over hidden">
+            <h2>Posen blev for høj!</h2>
+            <p>Gud stoppede dig – prøv med en mindre portion næste gang 😇</p>
+          </div>
+        </section>
+
+        <div class="controls-section">
+          <h1>Babel Slik-Tårn</h1>
+          <p>Klik på en smag for at bygge dit tårn!</p>
+          <div id="brick-buttons" class="brick-buttons"></div>
+        </div>
+      </div>
+    </main>
+
+    <script src="tower.js"></script>
+  </body>
+</html>
