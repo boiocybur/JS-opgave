@@ -87,7 +87,7 @@ let userTowerHeight = 0;
 let brickCount = 0;
 let totalSpent = 0;
 
-// Opret højdevisning dynamisk
+// Dynamisk højdevisning
 let heightDisplay = document.createElement("div");
 heightDisplay.id = "height-counter";
 heightDisplay.style.fontSize = "1.3rem";
@@ -169,7 +169,7 @@ function isShopOpen() {
   const day = now.getDay();
   const hour = now.getHours();
 
-  // Weekend: 10-16, Hverdage: 10-19
+  // Weekend tider: 10-16, Hverdage: 10-19
   const openingTime = 10;
   const closingTime = day === 0 || day === 6 ? 16 : 19;
 
